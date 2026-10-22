@@ -1,0 +1,432 @@
+<!--
+  ============================================================================
+  PROMOTER KIT TEMPLATE  —  CIS Promoter Kit Agent
+  ----------------------------------------------------------------------------
+  This is a STRUCTURE + DESIGN SYSTEM template. It contains NO brand content.
+  Fill every {{TOKEN}} and follow every <!-- FILL --> note, then delete all
+  <!-- FILL --> comments and this header before publishing.
+
+  HOW TO USE
+  1. REBRAND THE PALETTE: edit only the :root token block (and its two dark
+     twins) below. Derive colours from the brand's site/logo. Keep the four
+     accent ROLES — primary (--berry), secondary (--grape), highlight
+     (--butter), success/go (--mint) — and recolour them to the brand.
+     A pure candy palette ships here only as a working default; replace it.
+  2. SWAP THE FONTS: change the Google Fonts <link> and the two font-family
+     values (display + body). Pick faces that match the brand's voice.
+  3. FILL THE CONTENT: every {{TOKEN}} below. Repeating units (chips, pillars,
+     rungs, example cards, do/don't items, checklist rows) are shown ONCE —
+     duplicate the block per item.
+  4. COMPLIANCE IS NOT OPTIONAL: the Do / Don't section MUST encode the brand's
+     specific compliance + disclosure rules gathered in intake. Never ship the
+     generic list alone.
+  5. EXAMPLES: replace {{EXAMPLE_IMG_N}} with base64 data-URIs of real,
+     relevant ad/creator thumbnails pulled for THIS brand's demographic.
+  ============================================================================
+-->
+<title>{{BRAND_NAME}} Promoter Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- FILL: swap these faces for ones that fit {{BRAND_NAME}}'s voice -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{DISPLAY_FONT}}&family={{BODY_FONT}}&display=swap">
+
+<style>
+  /* ===== REBRAND HERE — these tokens are the ONLY place colour is defined ===== */
+  :root {
+    --ground: #FFF9F7;        /* page background (neutral, slight brand-hue bias) */
+    --surface: #FFFFFF;       /* card background */
+    --surface-2: #FFF1EE;     /* tinted card / chip */
+    --surface-3: #FDE8E2;     /* deepest tint / media placeholder */
+    --ink: #2B2030;           /* primary text (near-black, brand-hue bias) */
+    --ink-soft: #6B5A6E;      /* secondary text */
+    --ink-faint: #9B8AA0;     /* captions */
+    --line: #F0DCD8;          /* hairline borders */
+    --line-strong: #E6C9C3;   /* stronger borders */
+    --berry: #E53C73;         /* PRIMARY accent */
+    --berry-deep: #C62A5C;    /* primary accent, text-on-light variant */
+    --grape: #7A52C7;         /* SECONDARY accent (eyebrows, tags) */
+    --butter: #FFC24B;        /* HIGHLIGHT accent */
+    --butter-deep: #E8A62E;   /* highlight, darker */
+    --mint: #2FA98B;          /* SUCCESS / GO (do-list, effort meter start) */
+    --mint-soft: #E4F5F0;     /* success tint (notes) */
+    --shadow: 20px 20px 60px rgba(43, 32, 48, 0.07);
+    --maxw: 1080px;
+    --readw: 680px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #170F1C; --surface: #211829; --surface-2: #2A1E32; --surface-3: #342440;
+      --ink: #F8EDF1; --ink-soft: #C3B0C8; --ink-faint: #8C7A92;
+      --line: #362741; --line-strong: #46334F;
+      --berry: #FF5C8A; --berry-deep: #FF8AAC; --grape: #B093EC;
+      --butter: #FFD36E; --butter-deep: #FFC24B; --mint: #52D1B2; --mint-soft: #1E3A35;
+      --shadow: 20px 20px 70px rgba(0, 0, 0, 0.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #170F1C; --surface: #211829; --surface-2: #2A1E32; --surface-3: #342440;
+    --ink: #F8EDF1; --ink-soft: #C3B0C8; --ink-faint: #8C7A92;
+    --line: #362741; --line-strong: #46334F;
+    --berry: #FF5C8A; --berry-deep: #FF8AAC; --grape: #B093EC;
+    --butter: #FFD36E; --butter-deep: #FFC24B; --mint: #52D1B2; --mint-soft: #1E3A35;
+    --shadow: 20px 20px 70px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink);
+    font-family: "{{BODY_FONT_NAME}}", system-ui, -apple-system, sans-serif;
+    font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+  .read { max-width: var(--readw); }
+  h1, h2, h3, h4 { font-family: "{{DISPLAY_FONT_NAME}}", "{{BODY_FONT_NAME}}", sans-serif;
+    font-weight: 600; color: var(--ink); text-wrap: balance; line-height: 1.12; margin: 0; }
+  p { margin: 0 0 1.1em; }
+  a { color: var(--berry-deep); text-decoration-thickness: 1.5px; text-underline-offset: 2px; }
+  strong { font-weight: 800; color: var(--ink); }
+  .eyebrow { font-family: "{{BODY_FONT_NAME}}", sans-serif; font-weight: 800; font-size: 12.5px;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--berry); }
+
+  /* ---------- HERO ---------- */
+  .hero { position: relative; overflow: hidden; padding: 72px 0 56px;
+    background: radial-gradient(130% 120% at 88% -10%, var(--surface-3) 0%, transparent 55%),
+                radial-gradient(90% 90% at 6% 110%, var(--surface-2) 0%, transparent 60%);
+    border-bottom: 1px solid var(--line); }
+  .hero .wrap { position: relative; z-index: 1; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 9px; background: var(--surface);
+    border: 1px solid var(--line-strong); border-radius: 100px; padding: 7px 15px 7px 10px;
+    font-weight: 800; font-size: 13px; letter-spacing: .01em; box-shadow: var(--shadow); }
+  .dot { width: 20px; height: 20px; border-radius: 7px; background: linear-gradient(135deg, var(--berry), var(--grape)); display: inline-block; }
+  .hero h1 { font-size: clamp(38px, 6.6vw, 68px); font-weight: 600; margin: 26px 0 18px; max-width: 14ch; letter-spacing: -0.015em; }
+  .hero h1 .pink { color: var(--berry); }
+  .hero-sub { font-size: clamp(18px, 2.3vw, 21px); color: var(--ink-soft); max-width: 46ch; margin: 0; }
+  .hero-meta { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { background: var(--surface); border: 1px solid var(--line); border-radius: 100px; padding: 8px 15px;
+    font-size: 14px; font-weight: 700; color: var(--ink-soft); display: inline-flex; gap: 8px; align-items: center; }
+  .chip b { color: var(--ink); font-weight: 800; }
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section { padding: 60px 0; border-bottom: 1px solid var(--line); }
+  .sec-head { margin-bottom: 34px; }
+  .sec-head h2 { font-size: clamp(27px, 3.6vw, 38px); margin: 10px 0 0; letter-spacing: -0.01em; }
+  .sec-head p { color: var(--ink-soft); margin: 14px 0 0; max-width: 62ch; }
+
+  /* ---------- WHAT IT IS ---------- */
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 30px; }
+  .pillar { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; box-shadow: var(--shadow); }
+  .pillar .k { font-family: "{{DISPLAY_FONT_NAME}}"; font-size: 30px; font-weight: 600; color: var(--berry); line-height: 1; }
+  .pillar h4 { font-size: 17px; margin: 12px 0 6px; }
+  .pillar p { font-size: 15px; color: var(--ink-soft); margin: 0; line-height: 1.55; }
+  .note { margin-top: 22px; display: flex; gap: 13px; align-items: flex-start; background: var(--mint-soft);
+    border: 1px solid color-mix(in srgb, var(--mint) 35%, transparent); border-radius: 14px; padding: 16px 18px; font-size: 15px; color: var(--ink); }
+  .note .ic { flex: 0 0 auto; font-weight: 800; color: var(--mint); font-size: 18px; line-height: 1.4; }
+
+  /* ---------- GOAL FUNNEL ---------- */
+  .funnel { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; margin-top: 8px; }
+  .fstep { position: relative; padding: 22px 26px 22px 30px; }
+  .fstep:not(:last-child)::after { content: "→"; position: absolute; right: -11px; top: 26px; z-index: 2;
+    color: var(--berry); font-weight: 800; font-size: 20px; background: var(--ground); width: 22px; text-align: center; }
+  .fstep .n { font-family: "{{DISPLAY_FONT_NAME}}"; font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--grape); }
+  .fstep h4 { font-size: 20px; margin: 8px 0 7px; }
+  .fstep p { font-size: 15px; color: var(--ink-soft); margin: 0; }
+  .fstep.you { background: var(--surface-2); border-radius: 18px; border: 1.5px solid var(--berry); }
+  .fstep.you .n { color: var(--berry); }
+  .yourjob { display:inline-block; margin-top:10px; font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--berry); }
+
+  /* ---------- EFFORT LADDER ---------- */
+  .ladder { display: flex; flex-direction: column; gap: 14px; }
+  .rung { display: grid; grid-template-columns: 54px 1fr 150px; gap: 22px; align-items: center;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px 24px; box-shadow: var(--shadow); }
+  .rung .lvl { font-family: "{{DISPLAY_FONT_NAME}}"; font-weight: 700; font-size: 34px; color: var(--line-strong); line-height: 1; text-align: center; }
+  .rung h4 { font-size: 19px; margin: 0 0 5px; }
+  .rung .fmt-tag { font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--grape); }
+  .rung p { font-size: 15px; color: var(--ink-soft); margin: 6px 0 0; }
+  .rung .ex { font-size: 13.5px; color: var(--ink-faint); margin: 8px 0 0; font-style: italic; }
+  .meter .mlabel { font-size: 11px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 7px; display:flex; justify-content:space-between; }
+  .meter .bars { display: flex; gap: 4px; }
+  .meter .bars i { height: 9px; flex: 1; border-radius: 4px; background: var(--line-strong); display: block; }
+  .meter .bars i.on { background: linear-gradient(90deg, var(--mint), var(--butter-deep)); }
+  .meter .bars.hot i.on { background: linear-gradient(90deg, var(--butter-deep), var(--berry)); }
+  .time { font-size: 13px; font-weight: 800; color: var(--ink-soft); margin-top: 8px; }
+
+  /* ---------- INGREDIENTS ---------- */
+  .anatomy { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 6px; }
+  .acard { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; position: relative; }
+  .acard .step { font-family:"{{DISPLAY_FONT_NAME}}"; font-weight:700; color: var(--berry); font-size: 14px; letter-spacing:.05em; }
+  .acard h4 { font-size: 17px; margin: 8px 0 7px; }
+  .acard p { font-size: 14px; color: var(--ink-soft); margin: 0; line-height: 1.5; }
+
+  /* ---------- EXAMPLES ---------- */
+  .exgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .excard { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 18px; box-shadow: var(--shadow);
+    display: grid; grid-template-columns: 136px 1fr; gap: 20px; align-items: stretch; }
+  .exmedia { position: relative; display: block; border-radius: 14px; overflow: hidden; aspect-ratio: 9 / 16;
+    background: var(--surface-3); text-decoration: none; border: 1px solid var(--line-strong); }
+  .exmedia img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .exmedia .badge { position: absolute; left: 8px; top: 8px; z-index: 2; font-size: 10.5px; font-weight: 800;
+    letter-spacing: .04em; text-transform: uppercase; background: rgba(20,12,24,.72); color: #fff; padding: 4px 9px;
+    border-radius: 100px; display: inline-flex; align-items: center; gap: 5px; backdrop-filter: blur(2px); }
+  .exmedia .play { position: absolute; inset: 0; margin: auto; width: 46px; height: 46px; z-index: 2; background: rgba(255,255,255,.92);
+    border-radius: 50%; display: grid; place-items: center; box-shadow: 0 4px 16px rgba(0,0,0,.25); transition: transform .2s ease; }
+  .exmedia .play::after { content: ""; border-style: solid; border-width: 9px 0 9px 15px; border-color: transparent transparent transparent var(--berry); margin-left: 3px; }
+  .exmedia:hover .play { transform: scale(1.08); }
+  .exmedia.povtile { background: linear-gradient(150deg, var(--grape), var(--berry)); display: grid; place-items: center; padding: 18px; text-align: center; }
+  .povtile .qmark { font-family: "{{DISPLAY_FONT_NAME}}"; font-weight: 700; color: rgba(255,255,255,.9); font-size: 56px; line-height: .7; margin-bottom: 8px; }
+  .povtile .povwho { color: #fff; font-weight: 800; font-size: 13px; }
+  .povtile .povwho span { display:block; font-weight:600; font-size: 11.5px; opacity:.85; margin-top:3px; }
+  .exbody { display: flex; flex-direction: column; min-width: 0; }
+  .excard .src { display: flex; align-items: center; gap: 10px; margin-bottom: 11px; flex-wrap: wrap; }
+  .excard .src .tag { font-size: 11.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--grape); }
+  .excard .src .fmt { font-size: 11.5px; font-weight: 700; color: var(--ink-faint); margin-left: auto; }
+  .excard .hook { font-family: "{{DISPLAY_FONT_NAME}}"; font-weight: 500; font-size: 18px; color: var(--ink);
+    line-height: 1.22; border-left: 3px solid var(--berry); padding-left: 13px; margin-bottom: 12px; }
+  .excard .why { font-size: 14px; color: var(--ink-soft); margin: 0 0 13px; line-height: 1.5; }
+  .excard .steal { margin-top: auto; font-size: 13.5px; background: var(--surface-2); border: 1px solid var(--line-strong);
+    border-radius: 12px; padding: 12px 14px; line-height: 1.45; }
+  .excard .steal b { color: var(--berry); display: block; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 4px; }
+  .excard .link { font-size: 13px; font-weight: 800; margin-top: 11px; display: inline-block; }
+
+  /* ---------- RULES (COMPLIANCE) ---------- */
+  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .rulecol { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px 26px; box-shadow: var(--shadow); }
+  .rulecol h4 { font-size: 18px; display: flex; align-items: center; gap: 9px; margin-bottom: 16px; }
+  .rulecol.do h4 { color: var(--mint); }
+  .rulecol.dont h4 { color: var(--berry); }
+  .rulecol ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .rulecol li { font-size: 15px; padding-left: 28px; position: relative; line-height: 1.5; }
+  .rulecol li::before { position: absolute; left: 0; top: -1px; font-weight: 800; font-size: 16px; }
+  .rulecol.do li::before { content: "✓"; color: var(--mint); }
+  .rulecol.dont li::before { content: "✕"; color: var(--berry); }
+  .rulecol li b { font-weight: 800; }
+
+  /* ---------- CHECKLIST ---------- */
+  .checklist { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 10px 28px; box-shadow: var(--shadow); }
+  .checklist .row { display: flex; gap: 15px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .checklist .row:last-child { border-bottom: none; }
+  .checklist .box { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--line-strong); margin-top: 2px; }
+  .checklist .row b { font-weight: 800; }
+  .checklist .row span { color: var(--ink-soft); font-size: 15px; }
+  .checklist .row .t { color: var(--ink); }
+
+  /* ---------- FOOTER ---------- */
+  .foot { border-bottom: none; text-align: center; padding: 64px 0 76px; }
+  .foot h2 { font-size: clamp(26px, 4vw, 40px); }
+  .foot p { color: var(--ink-soft); max-width: 48ch; margin: 16px auto 0; }
+  .handles { display: inline-flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 28px; }
+  .handle { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 100px; padding: 10px 18px; font-weight: 800; }
+  .fine { text-align:center; color: var(--ink-faint); font-size: 13px; margin-top: 40px; }
+
+  /* ---------- MOTION ---------- */
+  .rise { opacity: 0; transform: translateY(14px); animation: rise .6s cubic-bezier(.2,.7,.3,1) forwards; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .rise { animation: none; opacity: 1; transform: none; } }
+
+  /* ---------- PRINT / PDF  (update the html,body fallback to the new --ground) ---------- */
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    @page { margin: 12mm; }
+    html, body { background: {{GROUND_HEX}} !important; }
+    body { font-size: 10.5pt; }
+    .hero { padding: 24px 0 22px; } .hero h1 { font-size: 30pt; }
+    section { padding: 20px 0; }
+    .sec-head { margin-bottom: 20px; break-after: avoid; } .sec-head h2 { font-size: 19pt; }
+    .pillar, .rung, .excard, .acard, .rulecol, .checklist, .fstep, .note, .exmedia { break-inside: avoid; }
+    .ladder, .exgrid, .rules, .anatomy, .pillars, .funnel { break-inside: auto; }
+    .rise { opacity: 1 !important; transform: none !important; animation: none !important; }
+    a { text-decoration: none; }
+    .excard .link::after { content: " (" attr(href) ")"; font-weight: 600; color: var(--ink-faint); font-size: 8.5pt; word-break: break-all; }
+    .foot { padding: 30px 0 10px; }
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 860px) {
+    .pillars, .anatomy { grid-template-columns: 1fr 1fr; }
+    .funnel { grid-template-columns: 1fr; gap: 12px; }
+    .fstep:not(:last-child)::after { content: "↓"; right: auto; left: 30px; top: auto; bottom: -11px; }
+    .exgrid, .rules { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    .pillars, .anatomy { grid-template-columns: 1fr; }
+    .rung { grid-template-columns: 40px 1fr; }
+    .rung .meter { grid-column: 2; }
+  }
+</style>
+
+<!-- ======================= HERO ======================= -->
+<div class="hero">
+  <div class="wrap">
+    <span class="hero-badge rise"><span class="dot"></span> {{BRAND_NAME}} × Creator Partners</span>
+    <!-- FILL: headline = what the creator's posting job is, in the brand's voice. Wrap 2-4 key words in <span class="pink"> -->
+    <h1 class="rise">{{HERO_HEADLINE}}</h1>
+    <p class="hero-sub rise">{{HERO_SUB}}</p>
+    <div class="hero-meta rise">
+      <!-- FILL: 3-4 chips of the brand's hardest, truest facts. Duplicate per chip. -->
+      <span class="chip"><b>{{CHIP_FACT}}</b> {{CHIP_LABEL}}</span>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ======================= WHAT IT IS ======================= -->
+  <section>
+    <div class="sec-head read">
+      <span class="eyebrow">What you're promoting</span>
+      <h2>{{BRAND_NAME}} in one breath</h2>
+      <p>{{PRODUCT_ONELINER}}</p>
+    </div>
+    <div class="pillars">
+      <!-- FILL: 3 pillars = the 3 things that make the product worth talking about. Duplicate per pillar. -->
+      <div class="pillar"><div class="k">{{PILLAR_ICON}}</div><h4>{{PILLAR_TITLE}}</h4><p>{{PILLAR_BODY}}</p></div>
+    </div>
+    <div class="note"><span class="ic">★</span><div>The one-line pitch to keep in your back pocket: <strong>"{{PITCH_LINE}}"</strong></div></div>
+  </section>
+
+  <!-- ======================= GOAL ======================= -->
+  <section>
+    <div class="sec-head read">
+      <span class="eyebrow">The mission</span>
+      <h2>{{GOAL_HEADLINE}}</h2>
+      <p>{{GOAL_INTRO}}</p>
+    </div>
+    <div class="funnel">
+      <div class="fstep"><span class="n">{{FUNNEL_1_LABEL}}</span><h4>{{FUNNEL_1_TITLE}}</h4><p>{{FUNNEL_1_BODY}}</p></div>
+      <div class="fstep you"><span class="n">{{FUNNEL_2_LABEL}}</span><h4>{{FUNNEL_2_TITLE}}</h4><p>{{FUNNEL_2_BODY}}</p><span class="yourjob">← This is your job</span></div>
+      <div class="fstep"><span class="n">{{FUNNEL_3_LABEL}}</span><h4>{{FUNNEL_3_TITLE}}</h4><p>{{FUNNEL_3_BODY}}</p></div>
+    </div>
+  </section>
+
+  <!-- ======================= FORMATS (easy → ambitious) ======================= -->
+  <section>
+    <div class="sec-head read">
+      <span class="eyebrow">What to make, easy to ambitious</span>
+      <h2>Formats, ranked by how much effort they take</h2>
+      <p>{{FORMATS_INTRO}}</p>
+    </div>
+    <div class="note"><span class="ic">✦</span><div>These are just <strong>some examples to get you started, totally optional</strong>. There’s no required format and nothing here you have to tick off. Post whatever feels natural to you.</div></div>
+    <div class="ladder" style="margin-top:28px;">
+      <!-- FILL: 5 rungs, lowest effort → highest. Cover organic range for THIS brand's creators
+           (e.g. photo/story, personal story, educational/hot-take, talking-head/demo, skit/scripted).
+           Set the effort meter: N of 5 <i> get class "on"; add class "hot" to .bars for the top rungs.
+           Duplicate the block per rung, incrementing .lvl. -->
+      <div class="rung">
+        <div class="lvl">1</div>
+        <div>
+          <span class="fmt-tag">{{RUNG_TAG}}</span>
+          <h4>{{RUNG_TITLE}}</h4>
+          <p>{{RUNG_BODY}}</p>
+          <p class="ex">{{RUNG_EXAMPLE}}</p>
+        </div>
+        <div class="meter">
+          <div class="mlabel"><span>Effort</span><span>{{RUNG_EFFORT_WORD}}</span></div>
+          <div class="bars"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+          <div class="time">{{RUNG_TIME}}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= WHAT MAKES CONTENT WORK (brand-agnostic ingredients) ======================= -->
+  <section>
+    <div class="sec-head read">
+      <span class="eyebrow">What makes organic content work</span>
+      <h2>There’s no formula. The posts that travel just share a few things.</h2>
+      <p>You don’t need a sales structure. A skit, a story, a photo, a rant, they all work. But the posts that spread usually have these ingredients, in any order.</p>
+    </div>
+    <div class="anatomy">
+      <div class="acard"><span class="step">Attention</span><h4>Earn the first seconds</h4><p>The first couple of seconds earn the rest. A bold line, a funny moment, a relatable face. True on every platform.</p></div>
+      <div class="acard"><span class="step">Realness</span><h4>Be a real person</h4><p>Your story, your voice, your humour. People can smell an ad and scroll right past it.</p></div>
+      <div class="acard"><span class="step">The brand</span><h4>{{BRAND_NAME}} shows up</h4><p>Let it appear naturally: on screen, in your story, or just by name. It doesn’t need a spotlight, it needs to be clearly there.</p></div>
+      <div class="acard"><span class="step">Findable</span><h4>Easy to find</h4><p>Tag {{HANDLE}} so anyone curious can get there. Add the link when it fits the post, skip it when it doesn’t.</p></div>
+    </div>
+  </section>
+
+  <!-- ======================= EXAMPLES (pull real, demographic-relevant creatives) ======================= -->
+  <section>
+    <div class="sec-head read">
+      <span class="eyebrow">Steal this: what’s working in the wild</span>
+      <h2>Formats that land for this audience</h2>
+      <p>{{EXAMPLES_INTRO}}</p>
+    </div>
+    <div class="exgrid">
+      <!-- FILL: 3-4 cards from REAL creatives pulled for this brand's demographic.
+           Thumbnail {{EXAMPLE_IMG_N}} = base64 data-URI (poster frame for video, image for photo ads).
+           Use the .povtile variant (no image) for an organic creator/founder reference. Link each to its source. -->
+      <div class="excard">
+        <a class="exmedia" href="{{EXAMPLE_LINK}}" target="_blank" rel="noopener">
+          <span class="badge">{{EXAMPLE_BADGE}}</span><span class="play"></span>
+          <img src="{{EXAMPLE_IMG_1}}" alt="{{EXAMPLE_ALT}}" loading="lazy">
+        </a>
+        <div class="exbody">
+          <div class="src"><span class="tag">{{EXAMPLE_SOURCE}}</span><span class="fmt">{{EXAMPLE_FORMAT}}</span></div>
+          <div class="hook">"{{EXAMPLE_HOOK}}"</div>
+          <p class="why">{{EXAMPLE_WHY}}</p>
+          <div class="steal"><b>Steal this</b>{{EXAMPLE_STEAL}}</div>
+          <a class="link" href="{{EXAMPLE_LINK}}" target="_blank" rel="noopener">See it ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= DO / DON'T  (COMPLIANCE — MUST reflect this brand's rules) ======================= -->
+  <section>
+    <div class="sec-head read">
+      <span class="eyebrow">Keep it honest, keep it on-brand</span>
+      <h2>The do’s and don’ts</h2>
+      <p>{{RULES_INTRO}}</p>
+    </div>
+    <div class="rules">
+      <div class="rulecol do">
+        <h4>✓ Do</h4>
+        <ul>
+          <!-- FILL: brand do's. ALWAYS include the disclosure requirement with {{DISCLOSURE}} + {{HANDLE}}. Duplicate <li> per item. -->
+          <li><b>Disclose the partnership.</b> Add <b>{{DISCLOSURE}}</b> up top (or use the platform’s "Paid partnership" label). It’s the law, and it builds trust.</li>
+          <li>{{DO_ITEM}}</li>
+        </ul>
+      </div>
+      <div class="rulecol dont">
+        <h4>✕ Don’t</h4>
+        <ul>
+          <!-- FILL: brand don'ts. This is where the brand's SPECIFIC COMPLIANCE RULES live
+               (banned claims, required disclaimers, regulated-category limits, platform policy). Duplicate <li> per item. -->
+          <li>{{DONT_ITEM}}</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= CHECKLIST ======================= -->
+  <section>
+    <div class="sec-head read">
+      <span class="eyebrow">Before you hit post</span>
+      <h2>The 60-second checklist</h2>
+      <p>Run every post through this. It keeps your content real, on-brand, and easy to trace back to {{BRAND_NAME}}.</p>
+    </div>
+    <div class="checklist">
+      <div class="row"><span class="box"></span><span><b class="t">Would this stop you mid-scroll?</b> Something that earns the first couple of seconds.</span></div>
+      <div class="row"><span class="box"></span><span><b class="t">Does it feel like you, not an ad?</b> Real voice, real life, your own story or humour.</span></div>
+      <div class="row"><span class="box"></span><span><b class="t">Is everything you say true + compliant?</b> {{CHECKLIST_COMPLIANCE}}</span></div>
+      <div class="row"><span class="box"></span><span><b class="t">Is {{BRAND_NAME}} clearly in it?</b> Shown on screen or named, so people can find it.</span></div>
+      <div class="row"><span class="box"></span><span><b class="t">{{HANDLE}} tagged + {{DISCLOSURE}}?</b> Tag the brand and disclose the partnership up top.</span></div>
+      <div class="row"><span class="box"></span><span><b class="t">Link added, only if it fits?</b> Optional. A soft mention often works better.</span></div>
+    </div>
+  </section>
+
+  <!-- ======================= FOOTER ======================= -->
+  <section class="foot">
+    <span class="eyebrow">You’ve got this</span>
+    <h2>{{FOOTER_HEADLINE}}</h2>
+    <p>{{FOOTER_BODY}}</p>
+    <div class="handles">
+      <span class="handle">Tag {{HANDLE}}</span>
+      <span class="handle">Add {{DISCLOSURE}}</span>
+      <span class="handle">Link only when it fits</span>
+    </div>
+    <p class="fine">{{BRAND_NAME}} Creator Partner Kit · Questions on claims, pricing, or compliance? Check with the {{AGENCY_NAME}} team before you post.</p>
+  </section>
+
+</main>
+
+<script>
+  document.querySelectorAll('.hero .rise').forEach(function (el, i) { el.style.animationDelay = (i * 90) + 'ms'; });
+</script>
